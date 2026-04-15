@@ -1,0 +1,233 @@
+/* Root wrapper */
+.settings {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: visible;
+  z-index: 20;
+}
+
+/* -----------------------------------------
+   Trigger Button
+   ----------------------------------------- */
+.trigger {
+  display: inline-flex;
+  width: 100%;
+  align-items: center;
+
+  height: clamp(38px, 4.5vh, 40px);
+
+  gap: 0.5rem;
+  background: var(--panel);
+  color: var(--text);
+
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+
+  padding: clamp(0.35rem, 1vw, 0.4rem) clamp(0.5rem, 1vw, 0.6rem);
+
+  cursor: pointer;
+  transition: all .12s ease;
+
+  margin-top: clamp(0.6rem, 1.5vw, 0.8rem);
+}
+
+.trigger:hover {
+  background: rgba(139, 21, 232, 0.1);
+  border-color: var(--accent);
+}
+
+.trigger:active {
+  transform: scale(0.98);
+}
+
+.trigger:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(139, 21, 232, 0.2);
+  border-color: var(--accent);
+}
+
+.triggerLabel {
+  font-size: clamp(0.85rem, 1.7vw, 0.9rem);
+}
+
+/* Chevron */
+.chevron {
+  width: clamp(16px, 2.4vw, 18px);
+  height: clamp(16px, 2.4vw, 18px);
+  opacity: 0.85;
+  margin-left: auto;
+  transition: transform .12s ease;
+}
+
+.panel[data-open="true"] .chevron {
+  transform: rotate(180deg);
+}
+
+/* -----------------------------------------
+   Dropdown Panel
+   ----------------------------------------- */
+.panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 1000;
+
+  width: 100%;
+  max-width: clamp(220px, 35vw, 260px);
+
+  background: var(--panel);
+  border: 1px solid rgba(139, 21, 232, 0.25);
+  border-radius: 0.8rem;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+
+  padding: clamp(0.6rem, 1.8vw, 0.75rem);
+
+  transition: opacity .15s ease, transform .15s ease;
+}
+
+.panel[data-open="false"] {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-4px);
+}
+
+.panel[data-open="true"] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+/* -----------------------------------------
+   Form Rows + Controls
+   ----------------------------------------- */
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.3rem, 1vw, 0.4rem);
+  margin-bottom: clamp(0.6rem, 1vw, 0.75rem);
+}
+
+.row:last-child {
+  margin-bottom: 0;
+}
+
+.label {
+  font-size: clamp(0.75rem, 1.6vw, 0.8rem);
+  color: var(--muted);
+}
+
+/* Select Element */
+.select {
+  background: rgba(139, 21, 232, 0.08);
+  color: var(--text);
+  border: 1px solid rgba(139, 21, 232, 0.25);
+  border-radius: 0.5rem;
+
+  padding: clamp(0.45rem, 1.2vw, 0.6rem);
+
+  font-size: clamp(0.85rem, 1.8vw, 1rem);
+  font-weight: 500;
+}
+
+.select:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(139, 21, 232, 0.2);
+}
+
+/* Slider header row */
+.sliderHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.value {
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  background: rgba(139, 21, 232, 0.1);
+
+  border: 1px solid rgba(139, 21, 232, 0.25);
+  border-radius: 0.4rem;
+
+  padding: 0.15rem 0.5rem;
+  font-size: clamp(0.75rem, 1.6vw, 0.8rem);
+  font-weight: 500;
+}
+
+/* -----------------------------------------
+   Sliders
+   ----------------------------------------- */
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+
+  height: clamp(4px, 0.6vh, 6px);
+
+  background: var(--gradient-primary);
+  border-radius: 9999px;
+  outline: none;
+}
+
+.slider::-webkit-slider-thumb,
+.slider::-moz-range-thumb {
+  width: clamp(16px, 2.8vw, 18px);
+  height: clamp(16px, 2.8vw, 18px);
+
+  border-radius: 9999px;
+  background: var(--accent);
+  border: 2px solid var(--text);
+  cursor: pointer;
+}
+
+/* Tick labels */
+.sliderTicks {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: clamp(0.7rem, 1.5vw, 0.75rem);
+  margin-top: 0.25rem;
+}
+
+/* -----------------------------------------
+   Responsive Refinements
+   ----------------------------------------- */
+
+@media (max-width: 1024px) {
+  .panel {
+    width: clamp(200px, 40vw, 240px);
+  }
+}
+
+@media (max-width: 768px) {
+  .settings {
+    width: 100%;
+  }
+
+  .trigger {
+    width: 100%;
+  }
+
+  .panel {
+    width: 100%;
+    left: 0;
+    right: 0;
+  }
+}
+/* Temperature warm colors (RGB theme) */
+.sliderWarm {
+  background: linear-gradient(90deg, #0ea5e9 0%, #f59e0b 50%, #ef4444 100%);
+}
+@media (max-width: 480px) {
+  .panel {
+    padding: 0.6rem;
+  }
+
+  .value {
+    font-size: 0.75rem;
+  }
+}

@@ -1,0 +1,276 @@
+/* src/assets/components/sidebar/ModeSelector.module.css */
+
+/**
+ * ModeSelector styles
+ *
+ * Design system matches existing components:
+ * - Colors: #0A3252 primary, #faf8f8 background — same as SidePanel
+ * - clamp() for all sizes — same as SimpleLLMSettings + SidePanel
+ * - Breakpoints: 480px, 768px, 1024px — same as Composer + SimpleLLMSettings
+ * - Toggle pattern: segmented control using existing button styles
+ * - Upload panel: card wrapping embedding dropdown + upload buttons
+ */
+
+/* ── Container ── */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.3rem, 0.8vw, 0.4rem);
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 0;
+}
+
+/* ── Section label ── */
+.sectionLabel {
+  font-size: clamp(0.7rem, 1.4vw, 0.75rem);
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* ── Toggle (segmented control) ── */
+.toggle {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid rgba(139, 21, 232, 0.25);
+  border-radius: 0.6rem;
+  overflow: hidden;
+  background: rgba(139, 21, 232, 0.04);
+}
+
+.toggleBtn {
+  flex: 1;
+  height: clamp(2.25rem, 4.8vh, 2.5rem);
+
+  display: inline-grid;
+  place-items: center;
+
+  font-size: clamp(0.85rem, 1.7vw, 0.95rem);
+  font-weight: 600;
+  color: var(--muted);
+
+  background: transparent;
+  border: none;
+  cursor: pointer;
+
+  transition: all 0.15s ease;
+}
+
+.toggleBtn:hover {
+  background: rgba(139, 21, 232, 0.08);
+  color: var(--text);
+}
+
+.toggleBtn:active {
+  transform: scale(0.98);
+}
+
+.toggleBtn.active {
+  background: var(--gradient-primary);
+  color: white;
+  font-weight: 700;
+}
+
+.toggleBtn:not(:last-child) {
+  border-right: 1px solid rgba(139, 21, 232, 0.25);
+}
+
+/* ── Mode hint ── */
+.modeHint {
+  font-size: clamp(0.7rem, 1.4vw, 0.75rem);
+  color: var(--muted, #9ca3af);
+  padding: 0 2px;
+}
+
+/* ── Upload panel ──
+   width: 100% + box-sizing: border-box is the key fix:
+   padding and border stay INSIDE the sidebar column width,
+   so the main content area never gets squeezed. ── */
+.uploadPanel {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.45rem, 1vw, 0.55rem);
+
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: clamp(0.4rem, 1vw, 0.5rem) 0;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+/* ── Embedding model dropdown group ── */
+.dropdownGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.dropdownLabel {
+  font-size: clamp(0.7rem, 1.3vw, 0.8rem);
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-top: 0.25rem;
+}
+
+.selectWrapper {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.modelSelect {
+  width: 100%;
+  height: clamp(2.1rem, 4.2vh, 2.3rem);
+  padding: 0 clamp(1.8rem, 3vw, 2rem) 0 clamp(0.55rem, 1.1vw, 0.7rem);
+
+  box-sizing: border-box;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  background: rgba(139, 21, 232, 0.08);
+  color: var(--text);
+
+  border: 1px solid rgba(139, 21, 232, 0.25);
+  border-radius: 0.5rem;
+
+  font-size: clamp(0.8rem, 1.5vw, 0.9rem);
+  font-weight: 500;
+  font-family: inherit;
+
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.modelSelect:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(139, 21, 232, 0.2);
+}
+
+.modelSelect:disabled {
+  background: var(--border);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.selectChevron {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.75rem;
+  color: var(--text);
+  pointer-events: none;
+  line-height: 1;
+}
+
+/* ── Panel divider ── */
+.panelDivider {
+  height: 1px;
+  background: rgba(139, 21, 232, 0.2);
+}
+
+/* ── Upload buttons row ── */
+.uploadButtons {
+  display: flex;
+  gap: clamp(0.3rem, 1vw, 0.4rem);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.uploadBtn {
+  flex: 1;
+  min-width: 0; /* prevents flex children overflowing their container */
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+
+  padding: clamp(0.4rem, 1vw, 0.5rem) clamp(0.5rem, 1vw, 0.6rem);
+
+  background: var(--gradient-primary);
+  color: white;
+
+  border: none;
+  border-radius: 0.375rem;
+
+  font-size: clamp(0.85rem, 1.6vw, 0.95rem);
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.uploadBtn svg {
+  flex-shrink: 0;
+}
+
+.uploadBtn span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.uploadBtn:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(139, 21, 232, 0.3);
+}
+
+.uploadBtn:disabled {
+  background: var(--border);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+/* ── Status messages ── */
+.uploadSuccess {
+  font-size: clamp(0.65rem, 1.3vw, 0.75rem);
+  color: #22c55e;
+  padding: 0 2px;
+}
+
+.uploadProgress {
+  font-size: clamp(0.65rem, 1.3vw, 0.75rem);
+  color: var(--muted, #9ca3af);
+  padding: 0 2px;
+}
+
+/* ─────────────────────────────────────────
+   Responsive refinements
+   ───────────────────────────────────────── */
+
+@media (max-width: 1024px) {
+  .toggleBtn { font-size: clamp(0.8rem, 2vw, 0.9rem); }
+  .uploadBtn  { font-size: clamp(0.8rem, 2vw, 0.9rem); }
+  .modelSelect { font-size: clamp(0.75rem, 1.8vw, 0.85rem); }
+}
+
+@media (max-width: 768px) {
+  .container, .toggle { width: 100%; }
+
+  .toggleBtn  { height: clamp(2.2rem, 5vw, 2.5rem); font-size: clamp(0.85rem, 3vw, 1rem); }
+  .uploadBtn  { height: clamp(2.2rem, 5vw, 2.5rem); font-size: clamp(0.85rem, 3vw, 1rem); }
+  .modelSelect { height: clamp(2.1rem, 5vw, 2.4rem); font-size: clamp(0.8rem, 3vw, 0.95rem); }
+}
+
+@media (max-width: 480px) {
+  .toggleBtn  { height: 2.2rem; font-size: 0.85rem; }
+  .uploadBtn  { height: 2.2rem; font-size: 0.85rem; padding: 0.35rem 0.5rem; }
+  .modelSelect { height: 2.1rem; font-size: 0.82rem; }
+
+  .modeHint, .uploadSuccess, .uploadProgress { font-size: 0.7rem; }
+}

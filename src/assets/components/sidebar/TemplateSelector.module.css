@@ -1,0 +1,296 @@
+/* ------------------ Dropdown Styles ------------------ */
+/* Root wrapper */
+.settings {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: visible;
+  z-index: 20;
+}
+
+/* Trigger Button */
+.trigger {
+  display: inline-flex;
+  width: 100%;
+  align-items: center;
+  height: clamp(38px, 4.5vh, 40px);
+  gap: 0.5rem;
+  background: rgba(139, 21, 232, 0.08);
+  color: var(--text);
+  border: 1px solid rgba(139, 21, 232, 0.25);
+  border-radius: 0.5rem;
+  padding: clamp(0.35rem, 1vw, 0.45rem) clamp(0.5rem, 1vw, 0.65rem);
+  cursor: pointer;
+  transition: all .15s ease;
+  margin-top: 0.4rem;
+  font-weight: 500;
+}
+
+.trigger:hover {
+  background: rgba(139, 21, 232, 0.1);
+  border-color: var(--accent);
+}
+
+.trigger:active {
+  transform: scale(0.98);
+}
+
+.trigger:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(139, 21, 232, 0.2);
+  border-color: var(--accent);
+}
+
+.triggerLabel {
+  font-size: clamp(0.85rem, 1.7vw, 0.9rem);
+}
+
+/* Chevron */
+.chevron {
+  width: clamp(16px, 2.4vw, 18px);
+  height: clamp(16px, 2.4vw, 18px);
+  opacity: 0.85;
+  margin-left: auto;
+  transition: transform .12s ease;
+}
+
+.panel[data-open="true"] .chevron {
+  transform: rotate(180deg);
+}
+
+/* Dropdown Panel */
+.panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 9999;
+  width: clamp(220px, 35vw, 260px);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  box-shadow: 0 12px 24px rgba(0,0,0,.35);
+  padding: clamp(0.6rem, 2vw, 0.75rem);
+  transition: opacity .15s ease, transform .15s ease;
+  max-height: 40vh;      /* ← limits height to 40% of viewport */
+  overflow-y: auto;      /* ← adds scroll when content exceeds */
+}
+
+.panel[data-open="false"] {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-4px);
+}
+
+.panel[data-open="true"] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+/* Rows & Labels */
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.3rem, 1vw, 0.4rem);
+  margin-bottom: clamp(0.6rem, 1vw, 0.75rem);
+}
+
+.row:last-child {
+  margin-bottom: 0;
+}
+
+.label {
+  font-size: clamp(0.75rem, 1.6vw, 0.8rem);
+  color: var(--muted);
+}
+
+/* Template Buttons */
+.select {
+  background: rgba(139, 21, 232, 0.08);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 0.45rem;
+  padding: clamp(0.4rem, 1.1vw, 0.55rem);
+  font-size: clamp(0.85rem, 1.8vw, 1rem);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.select:hover {
+  background: rgba(139, 21, 232, 0.15);
+  border-color: var(--accent);
+}
+
+.select:active {
+  transform: scale(0.97);
+}
+
+.select:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(139, 21, 232, 0.2);
+}
+
+/* ------------------ Modal Styles ------------------ */
+/* Overlay backdrop */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0,0,0,0.7);
+  padding: clamp(0.75rem, 2vw, 1rem);
+}
+
+/* Modal container */
+.modal {
+  width: 100%;
+  max-width: 900px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(0.6rem,1.5vw,0.75rem) clamp(0.75rem,2vw,1rem);
+  border-bottom: 1px solid var(--border);
+  background: rgba(139, 21, 232, 0.08);
+}
+
+.title {
+  font-size: clamp(0.9rem,2vw,1rem);
+  font-weight: 500;
+  word-break: break-word;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.closeBtn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: clamp(1rem,2vw,1.2rem);
+  color: var(--text);
+  transition: all 0.2s ease;
+}
+
+.closeBtn:hover { color: var(--accent); }
+.closeBtn:active { transform: scale(0.9); }
+
+/* Body */
+.body {
+  flex: 1;
+  overflow: auto;
+  padding: clamp(0.75rem,2vw,1rem);
+}
+.loading {
+  text-align: center;
+  color: var(--muted);
+  font-size: clamp(0.85rem,1.8vw,0.9rem);
+}
+
+/* Table preview */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(0.75rem,1.6vw,0.85rem);
+}
+.th, .td {
+  border: 1px solid var(--border);
+  padding: clamp(0.3rem,1vw,0.5rem);
+  text-align: left;
+  color: var(--text);
+}
+.th {
+  background: rgba(139, 21, 232, 0.1);
+  font-weight: 500;
+}
+.tr:nth-child(even) {
+  background: rgba(139, 21, 232, 0.05);
+}
+
+/* Text preview */
+.textPreview {
+  white-space: pre-wrap;
+  line-height: 1.5;
+  font-size: clamp(0.8rem,1.7vw,0.9rem);
+  color: var(--text);
+}
+
+/* Footer */
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: clamp(0.6rem,1.5vw,0.75rem) clamp(0.75rem,2vw,1rem);
+  border-top: 1px solid var(--border);
+  background: rgba(139, 21, 232, 0.08);
+}
+.button {
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  padding: 0.35rem 0.7rem;
+  font-size: clamp(0.8rem,1.6vw,0.9rem);
+  cursor: pointer;
+  background: var(--panel);
+  color: var(--text);
+  transition: all 0.12s ease;
+}
+.button:hover {
+  background: rgba(139, 21, 232, 0.15);
+  border-color: var(--accent);
+}
+.button:active {
+  transform: scale(0.97);
+}
+.primary {
+  background: var(--gradient-primary);
+  color: white;
+  border: none;
+}
+.primary:hover {
+  opacity: 0.85;
+}
+
+/* Responsive */
+@media (max-width:768px){
+  .modal { max-width:100%; height:100%; max-height:100%; border-radius:0; }
+  .body { padding:0.75rem; }
+}
+@media (max-width:480px){
+  .footer { flex-direction: column; align-items: stretch; }
+  .button { width:100%; }
+  .panel { width: 100%; left: 0; right: 0; }
+}
+/* Custom scrollbar for dropdown panel */
+.panel::-webkit-scrollbar {
+  width: 4px;
+}
+
+.panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.panel::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 999px;  /* ← makes it round */
+}
+
+.panel::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}

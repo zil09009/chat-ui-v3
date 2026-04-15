@@ -1,0 +1,99 @@
+/* src/assets/components/common/InfoTooltip.module.css */
+
+.wrapper {
+  --info-size: 40px;              /* default; can be overridden per instance */
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* NEW: superscript utility – lift the badge above text baseline */
+.sup {
+  vertical-align: super;          /* baseline lift for inline contexts */
+  /* Ensure the wrapper itself doesn't stretch line height */
+  line-height: 0;
+}
+
+/* Round "i" with outline ring; size driven by --info-size */
+.icon {
+  font-weight: 500;
+  width: var(--info-size);
+  height: var(--info-size);
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: #fff;
+  border: 1.2px solid var(--accent);
+  outline: 1px solid rgba(139, 21, 232, 0.5);
+  outline-offset: 0;
+  font-size: calc(var(--info-size) * 0.8); /* scales text with size */
+  line-height: 1;
+  cursor: default;           /* informational badge */
+  margin-left: 6px;
+  padding: 0;
+}
+
+/* Subtle hover/focus ring */
+.icon:hover,
+.icon:focus-visible {
+  background: #7a0fb8;
+  border-color: #7a0fb8;
+  outline-color: var(--text);
+}
+
+/* Tooltip hidden by default */
+.tooltip {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-2px);
+  transition: opacity 120ms ease, transform 120ms ease, visibility 120ms;
+  background: var(--panel);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  box-shadow: 0px 2px 10px rgba(0,0,0,0.3);
+  width: 260px;
+  font-size: 13px;
+  pointer-events: none;
+}
+
+/* Show on hover/focus */
+.wrapper:hover .tooltip,
+.icon:focus-visible + .tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Optional horizontal alignment */
+.alignRight { right: 0; left: auto; }
+.alignCenter { left: 50%; transform: translate(-50%, -2px); }
+.wrapper:hover .alignCenter,
+.icon:focus-visible + .alignCenter {
+  transform: translate(-50%, 0);
+}
+
+/* Mobile: center and widen for readability */
+@media (max-width: 600px) {
+  .tooltip {
+    width: 86vw;
+    left: 50%;
+    right: auto;
+    transform: translate(-50%, -2px);
+    top: calc(100% + 8px);
+  }
+  .wrapper:hover .tooltip,
+  .icon:focus-visible + .tooltip {
+    transform: translate(-50%, 0);
+  }
+  .alignRight { right: auto; }
+  .alignCenter { left: 50%; }
+}

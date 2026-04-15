@@ -1,0 +1,87 @@
+/* src/assets/components/chat/Messages.module.css */
+
+/* Outer container that stacks messages vertically */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0 clamp(0.5rem, 2vw, 1rem);
+  align-items: flex-start;
+  /* Prevent horizontal overflow for very long message content */
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* Common message bubble wrapper */
+.msg {
+  max-width: 70ch;
+  line-height: 1.55;
+  padding: clamp(0.6rem, 1.5vw, 0.75rem) clamp(0.85rem, 2vw, 1rem);
+  border-radius: 12px;
+  font-size: clamp(0.9rem, 1.6vw, 1rem);
+
+  /* Prevent overflow on tiny screens */
+  width: fit-content;
+}
+
+/* ------------------------------------------------------
+   USER MESSAGE BUBBLE (right aligned)
+   Desktop: preserve exact look using equivalent offset
+   Mobile: remove offset so message stays visible
+------------------------------------------------------ */
+.user {
+  align-self: flex-end;
+  background: var(--bubble-user, #8B15E8);
+  color: white;
+  box-shadow: 0 2px 8px rgba(139, 21, 232, 0.4);
+  font-weight: 500;
+}
+
+/* ------------------------------------------------------
+   ASSISTANT MESSAGE BUBBLE (left aligned)
+   Desktop: preserve exact left indent
+   Mobile: reduce/remove to avoid cutting content
+------------------------------------------------------ */
+.assistant {
+  align-self: flex-start;
+  background: rgba(139, 21, 232, 0.06);
+  border: 1px solid rgba(139, 21, 232, 0.25);
+  color: #e8e8f0;
+}
+
+/* ------------------------------------------------------
+   RESPONSIVE REFINEMENTS
+------------------------------------------------------ */
+
+/* Tablet: soften the negative margins a bit */
+@media (max-width: 1024px) {
+  .user {
+    margin-right: 0;
+  }
+  .assistant {
+    margin-left: 0;
+  }
+}
+
+/* Mobile: remove offsets entirely to prevent overflow */
+@media (max-width: 768px) {
+  .user {
+    margin-right: 0;
+  }
+  .assistant {
+    margin-left: 0;
+  }
+
+  .msg {
+    max-width: 90%;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 480px) {
+  .msg {
+    max-width: 100%;
+    padding: 0.5rem 0.65rem;
+  }
+}

@@ -1,0 +1,49 @@
+/* src/assets/components/layout/AppShell.module.css */
+
+/* ── Shell: always grid, column widths locked ── */
+.shell {
+  display: grid;
+  grid-template-columns: 1fr;   /* mobile: single column */
+  min-height: 100vh;
+  width: 100%;
+  min-width: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Desktop: sidebar column is fixed; main column takes the rest.
+   grid-template-columns is the single source of truth for the
+   sidebar width — the sidebar's own CSS width must match. */
+@media (min-width: 900px) {
+  .shell {
+    grid-template-columns: clamp(240px, 23vw, 280px) 1fr;
+    height: 100vh;
+    overflow: hidden;
+  }
+}
+
+/* ── Main content column ── */
+.main {
+  flex: 1 1 auto;   /* kept for inner flex children compatibility */
+  display: flex;
+  flex-direction: column;
+  min-width: 0;     /* critical: prevents grid blowout when content is wide */
+  height: 100vh;
+  overflow: hidden;
+  padding: 15px 15px 15px 0;
+}
+
+/* ── Mobile overlay behind the drawer ── */
+.overlay {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 90;
+  }
+}

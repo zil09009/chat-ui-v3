@@ -1,0 +1,202 @@
+/* src/assets/components/chat/AdvancedLLM.module.css */
+
+/* Root wrapper */
+.adv {
+  position: relative;
+  display: inline-block;
+}
+
+/* -----------------------------------------
+   Trigger Button
+   ----------------------------------------- */
+.trigger {
+  width: 100%;
+  height: clamp(38px, 4.5vh, 40px); /* responsive but identical at desktop */
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+
+  background: white;
+  color: #0A3252;
+  border: 1px solid #1f2937;
+  border-radius: 0.5rem;
+
+  padding: clamp(0.4rem, 1vw, 0.45rem) clamp(0.5rem, 1.2vw, 0.6rem);
+
+  cursor: pointer;
+  margin-top: clamp(1.2rem, 3vh, 1.9rem);
+
+  transition: background .12s ease, border-color .12s ease, transform .1s ease;
+}
+
+.trigger:hover {
+  background: #0A3252;
+  color: white;
+}
+
+.trigger:active {
+  transform: scale(0.98);
+}
+
+.trigger:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(96,165,250,.25);
+  border-color: #3b82f6;
+}
+
+.triggerLabel {
+  font-size: clamp(0.85rem, 1.6vw, 0.9rem);
+}
+
+.chevron {
+  width: clamp(16px, 2.5vw, 18px);
+  height: clamp(16px, 2.5vw, 18px);
+  opacity: 0.85;
+  transition: transform .12s ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+/* -----------------------------------------
+   Panel - Dropdown content
+   ----------------------------------------- */
+.panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 10;
+
+  width: clamp(220px, 35vw, 260px); /* responsive but identical at desktop */
+
+  background: #0A3252;
+  border: 1px solid #1f2937;
+  border-radius: 0.75rem;
+  overflow: visible;  
+  box-shadow: 0 12px 24px rgba(0,0,0,.35);
+  padding: clamp(0.6rem, 2vw, 0.75rem);
+}
+
+
+/* -----------------------------------------
+   Option Rows
+   ----------------------------------------- */
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.3rem, 1vw, 0.4rem);
+  margin-bottom: clamp(0.6rem, 1vw, 0.75rem);
+}
+
+.row:last-child {
+  margin-bottom: 0;
+}
+
+.label {
+  font-size: clamp(0.75rem, 1.6vw, 0.8rem);
+  color: #cbd5e1;
+}
+
+.sliderHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Value badge */
+.value {
+  font-variant-numeric: tabular-nums;
+  color: #0A3252;
+  background: white;
+  border: 1px solid #1f2937;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.35rem;
+  font-size: clamp(0.75rem, 1.5vw, 0.8rem);
+}
+
+/* -----------------------------------------
+   Sliders
+   ----------------------------------------- */
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+
+  /* 4px track height → fluid but visually identical */
+  height: clamp(4px, 0.6vh, 6px);
+
+  background: linear-gradient(90deg, #2563eb 0%, #60a5fa 100%);
+  border-radius: 9999px;
+
+  outline: none;
+  width: 100%;
+}
+
+/* Thumb */
+.slider::-webkit-slider-thumb,
+.slider::-moz-range-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+
+  width: clamp(16px, 2.5vw, 18px);
+  height: clamp(16px, 2.5vw, 18px);
+
+  border-radius: 9999px;
+  background: #e5e7eb;
+  border: 2px solid #3b82f6;
+  cursor: pointer;
+}
+
+/* Temperature warm colors */
+.sliderWarm {
+  background: linear-gradient(90deg, #0ea5e9 0%, #f59e0b 50%, #ef4444 100%);
+}
+
+/* Slider ticks */
+.sliderTicks {
+  display: flex;
+  justify-content: space-between;
+  color: #9ca3af;
+  font-size: clamp(0.7rem, 1.5vw, 0.75rem);
+  margin-top: 0.25rem;
+}
+
+/* -----------------------------------------
+   Responsive Refinements
+   ----------------------------------------- */
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .panel {
+    width: clamp(200px, 40vw, 240px);
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .adv {
+    width: 100%;
+  }
+
+  .panel {
+    width: 100%;        /* fills width so it doesn't drop off-screen */
+    left: 0;
+    right: 0;
+  }
+
+  .trigger {
+    width: 100%;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 480px) {
+  .panel {
+    padding: 0.6rem;
+  }
+
+  .value {
+    font-size: 0.75rem;
+  }
+}

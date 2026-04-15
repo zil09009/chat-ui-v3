@@ -1,0 +1,243 @@
+/* src/assets/components/chat/Settings.module.css */
+
+/**
+ * Root wrapper
+ */
+.settings {
+  position: relative;
+  display: inline-block;
+}
+
+/* -----------------------------------------
+   Trigger Button
+   ----------------------------------------- */
+.trigger {
+  display: inline-flex;
+  width: 100%;
+  align-items: center;
+
+  height: clamp(38px, 4.5vh, 40px); /* smoother scaling on smaller screens */
+
+  gap: 0.5rem;
+  background: #faf8f8;
+  color: #0A3252;
+
+  border: 1px solid #1f2937;
+  border-radius: 0.5rem;
+
+  padding: clamp(0.35rem, 1vw, 0.4rem) clamp(0.5rem, 1vw, 0.6rem);
+
+  cursor: pointer;
+  transition: background .12s ease, border-color .12s ease, transform .1s ease;
+
+  /* Keep spacing below but make it fluid */
+  margin-top: clamp(1.2rem, 3vh, 1.9rem);
+}
+
+.trigger:hover {
+  background: #0A3252;
+  color: white;
+}
+
+.trigger:active {
+  transform: scale(0.98);
+}
+
+.trigger:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(96,165,250,.25);
+  border-color: #3b82f6;
+}
+
+.triggerLabel {
+  font-size: clamp(0.85rem, 1.7vw, 0.9rem);
+}
+
+/**
+ * Chevron icon — remove fixed margin-left and use spacing that is responsive AND 
+ * keeps same visual alignment on desktop.
+ */
+.chevron {
+  width: clamp(16px, 2.4vw, 18px);
+  height: clamp(16px, 2.4vw, 18px);
+  opacity: 0.85;
+
+  /* replaces margin-left: 150px (breaks on mobile) */
+  margin-left: auto;
+}
+
+
+/* -----------------------------------------
+   Dropdown Panel
+   ----------------------------------------- */
+.panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 10;
+
+  width: clamp(220px, 35vw, 260px);
+
+  background: #0A3252;
+  border: 1px solid #1f2937;
+  border-radius: 0.75rem;
+
+  box-shadow: 0 12px 24px rgba(0,0,0,.35);
+
+  padding: clamp(0.6rem, 2vw, 0.75rem);
+
+  /* For transition states */
+  transition: opacity .15s ease, transform .15s ease;
+}
+
+/* Closed state */
+.panel[data-open="false"] {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-4px);
+}
+
+/* Open state */
+.panel[data-open="true"] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+
+/* -----------------------------------------
+   Form Rows + Controls
+   ----------------------------------------- */
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.3rem, 1vw, 0.4rem);
+  margin-bottom: clamp(0.6rem, 1vw, 0.75rem);
+}
+
+.row:last-child {
+  margin-bottom: 0;
+}
+
+.label {
+  font-size: clamp(0.75rem, 1.6vw, 0.8rem);
+  color: #cbd5e1;
+}
+
+/* Select Element */
+.select {
+  background: white;
+  color: #0A3252;
+  border: 1px solid #1f2937;
+  border-radius: 0.45rem;
+
+  padding: clamp(0.4rem, 1.1vw, 0.55rem);
+
+  font-size: clamp(0.85rem, 1.8vw, 1rem);
+}
+
+.select:focus-visible {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(96,165,250,.2);
+}
+
+.options {
+  background-color: white;
+}
+
+/* Slider header row */
+.sliderHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.value {
+  font-variant-numeric: tabular-nums;
+  color: #0A3252;
+  background: white;
+
+  border: 1px solid #1f2937;
+  border-radius: 0.35rem;
+
+  padding: 0.1rem 0.4rem;
+  font-size: clamp(0.75rem, 1.6vw, 0.8rem);
+}
+
+
+/* -----------------------------------------
+   Sliders
+   ----------------------------------------- */
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+
+  height: clamp(4px, 0.6vh, 6px);
+
+  background: linear-gradient(90deg, #2563eb 0%, #60a5fa 100%);
+  border-radius: 9999px;
+  outline: none;
+}
+
+/* Slider thumbs (touch friendly on mobile) */
+.slider::-webkit-slider-thumb,
+.slider::-moz-range-thumb {
+  width: clamp(16px, 2.8vw, 18px);
+  height: clamp(16px, 2.8vw, 18px);
+
+  border-radius: 9999px;
+  background: #e5e7eb;
+  border: 2px solid #3b82f6;
+  cursor: pointer;
+}
+
+/* Tick labels for slider min/mid/max */
+.sliderTicks {
+  display: flex;
+  justify-content: space-between;
+  color: #9ca3af;
+  font-size: clamp(0.7rem, 1.5vw, 0.75rem);
+  margin-top: 0.25rem;
+}
+
+
+/* -----------------------------------------
+   Responsive Refinements
+   ----------------------------------------- */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .panel {
+    width: clamp(200px, 40vw, 240px);
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .settings {
+    width: 100%;
+  }
+
+  .trigger {
+    width: 100%;
+  }
+
+  .panel {
+    width: 100%;
+    left: 0;
+    right: 0;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 480px) {
+  .panel {
+    padding: 0.6rem;
+  }
+
+  .value {
+    font-size: 0.75rem;
+  }
+}
